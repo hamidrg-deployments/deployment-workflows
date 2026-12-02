@@ -32,7 +32,7 @@ concurrency:
 jobs:
   deploy:
     name: Snapshot and deploy directories
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     outputs:
       deployed_sha: ${{ steps.revision.outputs.sha }}
 

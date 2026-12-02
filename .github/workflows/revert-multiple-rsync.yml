@@ -23,7 +23,7 @@ concurrency:
 jobs:
   revert:
     name: Restore module snapshots
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
 
     env:
       DEPLOYMENTS_JSON: ${{ inputs.deployments_json }}
